@@ -1,0 +1,10 @@
+1. On nomme correctement les commits de façon a pouvoir les savoir tout de suite ce à quoi il a servi* ,
+2. On ne push pas des dossiers inutiles sur GitHub, les fichiers .ini. ,
+3. On respect l’organisation des fichiers décidé lors du début de projet,
+4. On effectue des commits réguliers et utiles,
+5. On commente nos configurations de façon à ce qu’ils soient clairs pour n'importe qui qui rentrerait dans le projet,
+6. Tout ce qui fonctionnait avant le commit et le push doit fonctionner après, 
+7. On accorde de l'attention aux détails de finition. Que ce soit au niveau de la mise en forme de configurations, du fonctionnement des différents  services ou autre,
+8. On n'écrit pas des message de commits trop long,
+9. On fait attention àl'orthographe dans les fichier de configuration mais aussi dans la description des commits,
+
