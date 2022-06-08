@@ -83,9 +83,9 @@ var/
 * Initialiser me script de sécurité : `sudo mysql_secure_installation`
 * Réglage de l’authentification et des privilèges de l’utilisateur : `sudo mysql` ensuite `mysql> SELECT user,authentication_string,plugin,host FROM mysql.user;`
 * Ajout user : `mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';`
-* recharger les tables d’attributions et d’appliquer les nouvelles modifications : `FLUSH PRIVILEGE;`
-*créer DATABASE : `CREATE DATABASE db_name;`
-* créer table dans la base de données : `CREATE TABLE nom_de_la_table
+* Recharger les tables d’attributions et d’appliquer les nouvelles modifications : `FLUSH PRIVILEGE;`
+* Créer DATABASE : `CREATE DATABASE db_name;`
+* Créer table dans la base de données : `CREATE TABLE nom_de_la_table
 (
     colonne1 type_donnees,
     colonne2 type_donnees,
