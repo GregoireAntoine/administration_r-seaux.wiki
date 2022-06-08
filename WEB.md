@@ -1,11 +1,11 @@
 # Analyse
-La société Woodytoys souhaite avoir un site vitrine sur l'adresse public www.woodytoys.be visitable par tout le monde. Mais aussi un site connecté avec une base de donnée pour ces clients. Celui-ci sera accessible sur l'adresse public b2b.woodytoys.be. mais aussi un site php disponible en intranet par les employés de la société
+La société Woodytoys souhaite avoir un site vitrine sur l'adresse publique www.woodytoys.be visitable par tout le monde. Mais aussi un site connecté avec une base de données pour ses clients. Celui-ci sera accessible sur l'adresse public b2b.woodytoys.be. mais aussi un site php disponible en intranet par les employés de la société
 
-### Pour réussir à mettre en place tout cela il nous faut : 
-* Un logiciel pouvant gérer une base de donnée.
+### Pour réussir à mettre en place tout cela, il nous faut : 
+* Un logiciel pouvant gérer une base de données.
 * Un logiciel permettant de contenir des sites web.
-* un serveur connecté à internet, et accessible depuis internet.
-* que l'adresse des sites web soit connus des DNS.
+* un serveur connecté à internet et accessible depuis internet.
+* une adresse des sites web connue des DNS.
 
 ## Solutions possibles
 Nginx ou Apache2
@@ -35,7 +35,7 @@ Nginx : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu
 ## Configuration
 La configuration d'apache2 est assez facile. 
 
-Pour les fichiers qui composeront les sites web ils faut les mettre dans les dossier b2b,woodytoys.com et b2b_internal 
+Pour les fichiers qui composeront les sites web, il faut les mettre dans les dossiers b2b,woodytoys.com et b2b_internal 
 var/
 
     | _ www/
@@ -51,10 +51,10 @@ var/
 
 # Documentation web
 ## installation 
-1. mettre à jour son vps avec la sommande `sudo apt update`
-2. installer apache2 avec la commande `sudo apt install apache2`
+1. Mettre à jour son vps avec la commande `sudo apt update`
+2. Installer apache2 avec la commande `sudo apt install apache2`
 3. Créer fichier index.html et index.php
-3. se rendre dans la directory `/var/www/` y créer une directory woodytoys.com dans celle-ci créer une directory b2b et un autre b2b_internal comme suit 
+4. Se rendre dans la directory `/var/www/`, y créer une directory woodytoys.com , dans celle-ci créer une directory b2b et une autre b2b_internal comme suit : 
 
 
 var/
@@ -68,36 +68,36 @@ var/
                 | _ index.html
                 
 
-4. définir les Virtualhosts dans apache2 sur webmin avec pour le site vitrine et le site b2b externe aucunes restriction d'IP mais pour le site interne il faut restreindre les adresses IP qui ont accès au site web interne.
+5. Définir les Virtualhosts dans Apache2 sur webmin avec pour le site vitrine et le site b2b externe aucune restriction d'IP mais, pour le site interne, il faut restreindre les adresses IP qui ont accès au site web interne.
 
 
 ### Etat d'avancement 
 * Création de la page php (b2b interne et externe)
 * Création de la page html (www)
-* configuration des serveurs web
-* Mettre en place communication entre base de donnée et les sites php.
+* Configuration des serveurs web
+* Mettre en place la communication entre la base de données et les sites php.
 
 ## Documentation BDD
 * Mettre à jour son vps : `sudo apt update`
 * Installer Mysql : `sudo apt install mysql-server`
-* Initialiser me script de sécurité : `sudo mysql_secure_installation`
-* Réglage de l’authentification et des privilèges de l’utilisateur : `sudo mysql` ensuite `mysql> SELECT user,authentication_string,plugin,host FROM mysql.user;`
-* Ajout user : `mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';`
-* Recharger les tables d’attributions et d’appliquer les nouvelles modifications : `FLUSH PRIVILEGE;`
+* Initialiser le script de sécurité : `sudo mysql_secure_installation`
+* Régler l’authentification et les privilèges de l’utilisateur : `sudo mysql` ensuite `mysql> SELECT user,authentication_string,plugin,host FROM mysql.user;`
+* Ajouter user : `mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';`
+* Recharger les tables d’attributions et appliquer les nouvelles modifications : `FLUSH PRIVILEGE;`
 * Créer DATABASE : `CREATE DATABASE db_name;`
-* Créer table dans la base de données : `CREATE TABLE nom_de_la_table
+* Créer une table dans la base de données : `CREATE TABLE nom_de_la_table
 (
     colonne1 type_donnees,
     colonne2 type_donnees,
     colonne3 type_donnees,
     colonne4 type_donnees
 )`
-* Ajouter élément dans la table : `INSERT INTO table (nom_colonne_1, nom_colonne_2, ...
+* Ajouter des éléments dans la table : `INSERT INTO table (nom_colonne_1, nom_colonne_2, ...
  VALUES ('valeur 1', 'valeur 2', ...)`
 
 ### Etat d'avancement 
 * Mise en place de la base de données
-* Communication entre base de données et page php 
+* Communication entre la base de données et les pages php 
 
 # Sécurité
 1. DDOS
@@ -112,14 +112,14 @@ var/
 ### Attaque ping of death
 Les attaques ping de la mort peuvent être bloquées à l’aide d’un pare-feu qui vérifie la taille maximale des paquets IP fragmentés.
 ### Attaque Smurf
-désactivez les diffusions dirigées par IP vers les routeurs
+Désactiver les diffusions dirigées par IP vers les routeurs
 ### Attaque TCP SYN flood 
-Placez les serveurs derrière un pare-feu configuré pour bloquer les paquets SYN entrants.
+Placer les serveurs derrière un pare-feu configuré pour bloquer les paquets SYN entrants.
 
-Augmentez la taille de la file d’attente de connexion et diminuez le délai d’attente pour les connexions ouvertes.
+Augmenter la taille de la file d’attente de connexion et diminuez le délai d’attente pour les connexions ouvertes.
 
 ### MITM
-Il n’existe actuellement pas de technologie unique ni de configuration unique permettant de prévenir toutes les attaques de l’homme du milieu. En général, le chiffrement et les certificats numériques offrent une protection efficace contre les attaques de ce type
+Il n’existe actuellement pas de technologie unique ni de configuration unique permettant de prévenir toutes les attaques de l’homme du milieu. En général, le chiffrement et les certificats numériques offrent une protection efficace contre les attaques de ce type.
 
 ### Attaques phishing et spear phishing
 Esprit critique 
@@ -127,17 +127,17 @@ Analyse des en-têtes des e-mails
 
 ### Attaque par injection SQL
 Valider les données saisies au niveau de l’application.
-Ecrire un code assez robuste dans la base de données afin d'éviter un maximum d'attaque basiques.
+Ecrire un code assez robuste dans la base de données afin d'éviter un maximum d'attaques basiques.
 
 
 
-En général la principale sécurité aux attaques les plus courantes sont le sens de l'esprit critique et d'analyse ainsi que d'avoir un mot de passe robuste et différent pour chaque interface.
+En général, la principale sécurité aux attaques les plus courantes sont le sens de l'esprit critique et d'analyse ainsi qu'un mot de passe robuste et différent pour chaque interface.
 
 ## Erreurs fréquentes
 * Problèmes dans le code de la page web.
-* Oublie du point virgule dans les commande mysql.
+* Oubli du point virgule dans les commandes mysql.
 * Mauvaise configuration d'un VirtualHost.
-* Si problème de connection à la base de données possiblement mauvais indication dans le fichier php.
+* Si problème de connexion à la base de données, mauvaise indication possible dans le fichier php.
 
 # Sources 
 
