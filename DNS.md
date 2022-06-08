@@ -54,21 +54,52 @@ ensuite `dpkg --install webmin_1.994_all.deb`
 Configurer le afin qu'il soit accessible sur le port 10000 de votre vps. 
 
 Pour y accéder introduisez dans l'URL du navigateur votre adresse ip suivie du numéro de port exemple `106.200.21.56:10000`
+
 ### DNS externe
+
 1. Installer Bind9 : `sudo apt-get install bind9`
 2. installer les outils de vérification pour dns : `sudo apt-get install dnsutils`
 3. Rendez vous sur webmin connectez vous et allé dans file manager à l'adresse `etc/bind/`
 4. Vous trouverez plusieurs dossier dont 2 qui vous intéresse. Le premier nommé named.local µ
+5.Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outils bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
+6. Rendez-vous dans l'outil Apache de webmin et créez un virtualhost par site web externe. Vous devrez renseigner le chemin de vos index web `/var/www/woodytoys.com/index.html` et `/var/www/woodytoys.com/b2b/index.php`.
 
 Lorsque vous pensez avoir fini votre configuration ou fini de la modifier , vous devez redémarrer bind9 afin de faire appliquer les nouveaux éléments de la configuration : `sudo service bind9 restart`
 
-Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outils bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
 
 ### DNS interne
-.1 mettre a jour votre vps : `sudo apt update`
-.2 installer paquets pré-requis pour docker : `sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common`
-.3 ajouter la clé gpg et le dépot docker : `url -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -` `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
-4. mettre a jour : `sudo apt update`
 
-# Sécurité
-- Mise en place du DNSSec
+1. mettre a jour votre vps : `sudo apt update`
+2. installer les paquets pré-requis pour docker : `sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common`
+3. ajouter la clé gpg et le dépot docker : `url -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -` `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
+4. mettre a jour : `sudo apt update`
+5. installer docker : `sudo apt install docker-ce`
+6. mettre a jour : `sudo apt update` 
+7. Vous devez installer 3 images depuis le doker-hub qui sont "ubuntu" pour simuler les postes des employés,internetsystemsconsortium/bind9:9.16 pour le dns interne et mariadb pour la base de donnée interne grâce à la commande `docker pull <Nom_image>` Sans cela impossible de continuer.
+8. Une fois les images bien récupérées, il vous faudra construire/récupérer un fichier docker-compose qui devrait se trouver à la racine de votre projet  
+9. Une fois ce fichier construit il vous faudra construire/récupérer il vous faudra démarrer les containers : docker-compose up qui démarrera tout les services présent dans le fichier `docker-compose.yml` en créant les réseaux pour chacun des services. Il va ensuite construire les images avec les différents paramètres du fichier `docker-compose.yml`.
+10. Il faut vous connecter au poste client créer grâce à la dernière action et vérifier que l'ensemble tourne parfaitement. (point sur lequel je dois travailler jusque Lundi ).  
+
+# Sécurité DNS externe 
+### Principe de base 
+1. Gardez son service toujours à jour. 
+2. Mettre en place des mots de passe robuste pour accéder au vps. 
+3. Mise en place du DNSSec
+4. Utiliser HTTPS pour sécurisé la connexion du client au serveur.
+
+## DDOS 
+Une attaque DDoS consiste à inonder un site web de requêtes pendant une courte période, dans le but de le submerger et de le faire planter. L’élément « distribué » signifie que ces attaques proviennent de plusieurs endroits en même temps, par rapport à un DoS qui provient d’un seul endroit.
+
+### Solutions 
+Empêcher le serveur DNS à répondre à des requêtes récursives.
+Pour ce faire il faut : `recusrion no`
+
+## Transfert de Zone
+Pour éviter qu'un autre serveur puisse répondre à des requêtes venant de cette zone il faut bloquer le transfert de zone.
+### Solutions 
+`allow-transfer { none; };`
+
+# Source 
+* https://kinsta.com/fr/blog/attaques-ddos/#:~:text=DDoS%20signifie%20d%C3%A9ni%20de%20service,et%20de%20le%20faire%20planter.
+* https://fr.wikipedia.org/wiki/Transfert_de_zone_DNS
+* https://developers.google.com/search/docs/advanced/security/https?hl=fr
