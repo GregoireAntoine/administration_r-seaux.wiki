@@ -99,6 +99,17 @@ var/
 * Mise en place de la base de données
 * Communication entre la base de données et les pages php 
 
+# Troubleshooting
+### Procédures et collecte d'information
+* si votre page n'est pas trouvée il y a soit un problème dans votre configuration DNS soit un problème dans l'emplacement d'un de vos fichier html/php.
+* Si votre page est trouvée mais rien ne s'afficher vous pouvez regardez en console si certaines erreurs sont affichées.
+* Lorsque vous utiliser php vous pouvez utiliser un `try {...} catch (PDOException $e) {print "Error!: " . $e->getMessage() . "<br/>"; die(); }` ce qui vous affichera les problème venant du code php directement sur la page. 
+* Si votre page php n'arrive pas à se connecter à la base de données vérifié les paramètre de connexion que vous avez enregistré.
+* Si il est marqué driver not found i suffit d'installer un driver php. 
+* Si il est marque cannot connect to database, les identifiant, mot de passe, nom de database sont incorrect.
+* Si vous n'arrivez pas à récupérer les données d'une table, regardez en console mais le problème vient très probablement de la fonction qui s'occupe de récupérer les données parfois un simple point virgule manquant empêche toute action.
+* Pour voir si vos données sont bien récupérer vous pouvez utiliser un echo afin de les afficher simplement.
+
 # Sécurité
 1. DDOS
 * Attaque TCP SYN flood
