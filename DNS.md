@@ -89,7 +89,7 @@ Lorsque vous pensez avoir fini votre configuration ou fini de la modifier , vous
 9. Une fois ce fichier construit, il vous faudra démarrer les containers : docker-compose up qui démarrera tous les services présents dans le fichier `docker-compose.yml` en créant les réseaux pour chacun des services. Les images seront alors construites avec les différents paramètres du fichier `docker-compose.yml`.
 10. Il faut vous connecter au poste client créé grâce à la dernière action et vérifier que l'ensemble tourne parfaitement. 
 
-# Sécurité DNS externe 
+# Sécurité DNS  
 ### Principe de base 
 1. Gardez son service toujours à jour. 
 2. Mettre en place des mots de passe robuste pour accéder au vps. 
