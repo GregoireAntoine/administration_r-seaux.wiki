@@ -62,8 +62,9 @@ Pour y accéder, introduisez dans l'URL du navigateur votre adresse ip suivie du
 1. Installez Bind9 : `sudo apt-get install bind9`
 2. Installez les outils de vérification pour dns : `sudo apt-get install dnsutils`
 3. Rendez-vous sur webmin, connectez-vous et allez dans file manager à l'adresse `etc/bind/`
-4. Vous trouverez plusieurs dossiers dont 2 qui vous intéressent. Le premier nommé named.local µ
-5.Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outil bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
+4. Vous trouverez plusieurs dossiers dont 2 qui vous intéressent. 
+> * Le premier nommé named.local qui contiendra les zone que vous voulez crer au sein de votre entreprise. 
+5. Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outil bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
 6. Rendez-vous dans l'outil Apache de webmin et créez un virtualhost par site web externe. Vous devrez renseigner le chemin de vos index web `/var/www/woodytoys.com/index.html` et `/var/www/woodytoys.com/b2b/index.php`.
 
 Lorsque vous pensez avoir fini votre configuration ou fini de la modifier , vous devez redémarrer bind9 afin de faire appliquer les nouveaux éléments de la configuration : `sudo service bind9 restart`
