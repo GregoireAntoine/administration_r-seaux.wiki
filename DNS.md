@@ -3,7 +3,7 @@
 Le client demande à ce que ses clients et ses partenaires puissent accéder aux différents sites web de la société. Le client demande aussi à ce que ses employés aient accès à leurs boites mails professionnelles de n'importe où et par le biais de n'importe quel client mail. Afin de satisfaire le client, il faut mettre en place un serveur NS qui fera office de serveur ayant autorité sur la zone woodytoys.domaineprojetadmin.ovh. Ce serveur devra être accessible depuis internet.
 
 Dans le sous-domaine woodytoys.domaineprojet.ovh, je dois mettre en place un DNS permettant plusieurs choses: 
-1. Permettre aux utilisateurs externes d'avoir accès au site vitre avec l'adresse "www.woodytoys.domaineprojetadmin.ovh".
+1. Permettre aux utilisateurs externes d'avoir accès au site vitrine avec l'adresse "www.woodytoys.domaineprojetadmin.ovh".
 2. Permettre aux clients extérieurs d'avoir accès au site de vente de la société qui se trouve à l'adresse "b2b.woodytoys.domaineprojetadmin.ovh".
 3. Mettre en place un DNS interne pour les différents appareils présents au sein de l'intranet de la société.
 
@@ -40,9 +40,9 @@ Pour ce qui est de la configuration, je vais devoir mettre en place deux zones d
 
 
 
-Dans la zone externe se trouvent deux sites webs et une base de données. Pour configurer ce dns, j'utilise bind9 installé sur mon vps mais aussi l'outil webmin qui est un outil très pratique.
+Dans la zone externe se trouvent deux sites web et une base de données. Pour configurer ce dns, j'utilise bind9 installé sur mon vps mais aussi l'outil webmin qui est un outil très pratique.
 
-Pour la zone interne, je vais utiliser des contenairs docker afin de simuler les postes des employés ainsi qu'un serveur web, une base de données et un serveur DNS bind9. Tous les paramètres ip, networks,ports utilisés, les images utilisées sont contenus dans le fichier docker-compose.yml. C'est d'ailleurs dans cette partie que je rencontre encore certains problèmes quant à la résolution DNS interne.C'est donc cette partie que je présenterai le lundi 13/06/2022.
+Pour la zone interne, je vais utiliser des contenairs docker afin de simuler les postes des employés ainsi qu'un serveur web, une base de données et un serveur DNS bind9. Tous les paramètres ip, networks,ports utilisés, les images utilisées sont contenus dans le fichier docker-compose.yml. C'est d'ailleurs dans cette partie que je rencontre encore certains problèmes quant à la résolution DNS interne. Souhaitant encore approfondir cette partie, je profite de l'assouplissement des modalités et j'y travaillerai donc encore jusqu'au lundi 13 juin.
 
 # Documentation
 Commencez d'abord par installer webmin qui sera très pratique.  
@@ -58,7 +58,7 @@ Pour y accéder, introduisez dans l'URL du navigateur votre adresse ip suivie du
 ### DNS externe
 
 1. Installez Bind9 : `sudo apt-get install bind9`
-2. installez les outils de vérification pour dns : `sudo apt-get install dnsutils`
+2. Installez les outils de vérification pour dns : `sudo apt-get install dnsutils`
 3. Rendez-vous sur webmin, connectez-vous et allez dans file manager à l'adresse `etc/bind/`
 4. Vous trouverez plusieurs dossiers dont 2 qui vous intéressent. Le premier nommé named.local µ
 5.Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outil bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
@@ -76,9 +76,9 @@ Lorsque vous pensez avoir fini votre configuration ou fini de la modifier , vous
 5. installer docker : `sudo apt install docker-ce`
 6. mettre à jour : `sudo apt update` 
 7. Vous devez installer 3 images depuis le doker-hub qui sont "ubuntu" pour simuler les postes des employés,internetsystemsconsortium/bind9:9.16 pour le dns interne et mariadb pour la base de données interne grâce à la commande `docker pull <Nom_image>` Sans cela, impossible de continuer.
-8. Une fois les images bien récupérées, il vous faudra construire/récupérer un fichier docker-compose qui devrait se trouver à la racine de votre projet  
-9. Une fois ce fichier construit, il vous faudra construire/récupérer il vous faudra démarrer les containers : docker-compose up qui démarrera tous les services présent dans le fichier `docker-compose.yml` en créant les réseaux pour chacun des services. Il va ensuite construire les images avec les différents paramètres du fichier `docker-compose.yml`.
-10. Il faut vous connecter au poste client créé grâce à la dernière action et vérifier que l'ensemble tourne parfaitement. (point sur lequel je dois travailler jusque Lundi ).  
+8. Une fois les images bien récupérées, il vous faudra construire/récupérer un fichier docker-compose qui se trouvera à la racine de votre projet. (point que je désire encore affiner jusque lundi car la résolution DNS interne n'est pas encore totalement parfaite.)  
+9. Une fois ce fichier construit, il vous faudra démarrer les containers : docker-compose up qui démarrera tous les services présents dans le fichier `docker-compose.yml` en créant les réseaux pour chacun des services. Les images seront alors construites avec les différents paramètres du fichier `docker-compose.yml`.
+10. Il faut vous connecter au poste client créé grâce à la dernière action et vérifier que l'ensemble tourne parfaitement. 
 
 # Sécurité DNS externe 
 ### Principe de base 
