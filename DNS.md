@@ -63,7 +63,11 @@ Pour y accéder, introduisez dans l'URL du navigateur votre adresse ip suivie du
 2. Installez les outils de vérification pour dns : `sudo apt-get install dnsutils`
 3. Rendez-vous sur webmin, connectez-vous et allez dans file manager à l'adresse `etc/bind/`
 4. Vous trouverez plusieurs dossiers dont 2 qui vous intéressent. 
-> * Le premier nommé named.local qui contiendra les zone que vous voulez crer au sein de votre entreprise. 
+> * named.local qui contiendra les zone que vous voulez crer au sein de votre entreprise.
+> * named.conf.default-zones qui contiendra les zones définies en renseignant le chemin vers le fichier de zone.
+> * named.conf.local fichier qu'il ne faut pas toucher
+> * named.conf.options fichier où vous devrez modifier dnssec-enable no; en dnssec-enable yes;
+
 5. Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outil bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
 6. Rendez-vous dans l'outil Apache de webmin et créez un virtualhost par site web externe. Vous devrez renseigner le chemin de vos index web `/var/www/woodytoys.com/index.html` et `/var/www/woodytoys.com/b2b/index.php`.
 
