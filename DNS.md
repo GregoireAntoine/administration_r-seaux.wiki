@@ -34,6 +34,7 @@ Bind9
 
 
 # Configuration
+Tout d'abord se rendre sur la page de ovh/web cloud et introduire ceci dans la zone DNS de votre nom de domaine : `ns.woodytoys IN A 176.96.231.219` et `woodytoys IN NS ns.woodytoys.domaineprojetadmin.ovh.`
 Pour ce qui est de la configuration, je vais devoir mettre en place deux zones distinctes comme dit précédemment. 
 1. woodytoys.domaineprojetadmin.ovh : Pour les sites vitrine et le site b2b accessible depuis l'extérieur.
 2. woodytoys.internal : Pour la zone interne.
