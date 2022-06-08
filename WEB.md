@@ -30,7 +30,7 @@ Nginx : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu
 * Stable.
 * Gratuit et facile à installer
 * Facilité de pousser son utilisation 
-## BDD : Mysql
+
 
 ## Configuration
 La configuration d'apache2 est assez facile. 
