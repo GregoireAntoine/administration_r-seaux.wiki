@@ -129,3 +129,4 @@ Pour éviter qu'un autre serveur puisse répondre à des requêtes venant de cet
 * https://developers.google.com/search/docs/advanced/security/https?hl=fr
 * https://www.ionos.fr/digitalguide/serveur/know-how/zone-dns/#:~:text=Le%20fichier%20de%20zone%20DNS,de%20fichiers%20d'un%20serveur.
 * https://www.debian-fr.org/t/bind9-mais-ou-sont-ses-fichiers-logs/63863
+* https://phoenixnap.com/kb/nslookup-command
