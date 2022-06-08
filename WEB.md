@@ -134,6 +134,11 @@ Ecrire un code assez robuste dans la base de données afin d'éviter un maximum 
 En général la principale sécurité aux attaques les plus courantes sont le sens de l'esprit critique et d'analyse ainsi que d'avoir un mot de passe robuste et différent pour chaque interface.
 
 ## Erreurs fréquentes
+* Problèmes dans le code de la page web.
+* Oublie du point virgule dans les commande mysql.
+* Mauvaise configuration d'un VirtualHost.
+* Si problème de connection à la base de données possiblement mauvais indication dans le fichier php.
+
 # Sources 
 
 https://sql.sh/cours/create-table
