@@ -38,10 +38,23 @@ Pour ce qui est de la configuration je vais devoir mettre en place deux zones di
 1. woodytoys.domaineprojetadmin.ovh : Pour les site vitrines et le site b2b accessible depuis l'extérieur.
 2. woodytoys.internal : Pour la zone interne.
 
-### Zone externe ( DMZ )
 
-Dans cette zone se trouve deux sites webs et une base de donnée. Pour configurer ce dns j'utilise bind9 installé sur mon vps.
 
-Pour la zone interne je vais utiliser des contenairs docker afin de simuler les postes des employés ainsi que un serveur web, une base de donnée et un serveur DNS bind9. Tous les paramètres ip, networks, tout cela est contenu dans le fichier docker-compose.yml. C'est d'ailleurs dans cette partie que je rencontre encore certains problèmes quant à la résolutions DNS interne. 
+Dans la zone externe se trouve deux sites webs et une base de donnée. Pour configurer ce dns j'utilise bind9 installé sur mon vps.Mais aussi l'outil webmin qui est un outil très pratique.
+
+Pour la zone interne je vais utiliser des contenairs docker afin de simuler les postes des employés ainsi que un serveur web, une base de donnée et un serveur DNS bind9. Tous les paramètres ip, networks,ports utilisés, les images utilisés tout cela est contenu dans le fichier docker-compose.yml. C'est d'ailleurs dans cette partie que je rencontre encore certains problèmes quant à la résolutions DNS interne.C'est donc cette partie que je présneterai Lundi 13/06/2022.
+
 # Documentation
+Commencer d'abord par installer webmin qui sera très pratique. `wget http://prdownloads.sourceforge.net/webadmin/webmin_1.994_all.deb`
+
+Configurer le afin qu'il soit accessible sur le port 10000 de votre vps. 
+
+Pour y accéder introduisez dans l'URL du navigateur votre adresse ip suivie du numéro de port exemple `106.200.21.56:10000`
+### DNS externe
+1. Installer Bind9 : `sudo apt-get install bind9`
+2. installer les outils de vérification pour dns : `sudo apt-get install dnsutils`
+3.
+
+### DNS interne
 # Sécurité
+- Mise en place du DNSSec
