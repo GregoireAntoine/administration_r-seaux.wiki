@@ -88,6 +88,21 @@ Lorsque vous pensez avoir fini votre configuration ou fini de la modifier , vous
 8. Une fois les images bien récupérées, il vous faudra construire/récupérer un fichier docker-compose qui se trouvera à la racine de votre projet. (point que je désire encore affiner jusque lundi car la résolution DNS interne n'est pas encore totalement parfaite.)  
 9. Une fois ce fichier construit, il vous faudra démarrer les containers : docker-compose up qui démarrera tous les services présents dans le fichier `docker-compose.yml` en créant les réseaux pour chacun des services. Les images seront alors construites avec les différents paramètres du fichier `docker-compose.yml`.
 10. Il faut vous connecter au poste client créé grâce à la dernière action et vérifier que l'ensemble tourne parfaitement. 
+# Troubleshooting
+###   Procédures et collecte d'information
+installer dns-utils
+En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
+* Par défaut les logs de BIND9 sont envoyés dans /var/log/syslog et /var/log/daemon.log, avec le préfixe [mono]named[/mono] qui est le nom du processus. Mais aussi écrit dans le fichier /var/log/daemon.log
+* utiliser l'outil nslookup.
+1.  Afficher les enregistrements NS du domaine  `nslookup -type=ns [domain-name]`
+2. Afficher les enregistrements MX des domaines `nslookup -type=mx [domain-name]`
+3. Effectuer une recherche DNS inversée `nslookup [ip-address]`
+4. Afficher les enregistrements SOA `nslookup -type=soa [domain-name]`
+5. Afficher tous les enregistrements `nslookup -type=any [domain-name]`
+6. Afficher les informations sur un serveur de noms spécifique `nslookup [domain-name] [name-server]`
+7. Interroger un port non par défaut `nslookup -port=[port-number] [domain-name]`
+8. Afficher les informations de débogage `nslookup -debug [domain-name]`
+
 
 # Sécurité DNS  
 ### Principe de base 
@@ -113,3 +128,4 @@ Pour éviter qu'un autre serveur puisse répondre à des requêtes venant de cet
 * https://fr.wikipedia.org/wiki/Transfert_de_zone_DNS
 * https://developers.google.com/search/docs/advanced/security/https?hl=fr
 * https://www.ionos.fr/digitalguide/serveur/know-how/zone-dns/#:~:text=Le%20fichier%20de%20zone%20DNS,de%20fichiers%20d'un%20serveur.
+* https://www.debian-fr.org/t/bind9-mais-ou-sont-ses-fichiers-logs/63863
