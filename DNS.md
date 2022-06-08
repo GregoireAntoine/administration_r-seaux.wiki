@@ -64,12 +64,14 @@ Pour y accéder, introduisez dans l'URL du navigateur votre adresse ip suivie du
 3. Rendez-vous sur webmin, connectez-vous et allez dans file manager à l'adresse `etc/bind/`
 4. Vous trouverez plusieurs dossiers dont 2 qui vous intéressent. 
 > * named.local qui contiendra les zone que vous voulez crer au sein de votre entreprise.
-> * named.conf.default-zones qui contiendra les zones définies en renseignant le chemin vers le fichier de zone.
+> * named.conf.default-zones qui contiendra les zones définies en renseignant le chemin vers le fichier de zone. ils servent de base technique pour l'enregistrement des informations DNS d'une zone. Il s'agit de fichiers textes enregistrés dans le système de fichiers d'un serveur. Nous verrons comment les générer au point 5.
 > * named.conf.local fichier qu'il ne faut pas toucher
 > * named.conf.options fichier où vous devrez modifier dnssec-enable no; en dnssec-enable yes;
 
-5. Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outil bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
-6. Rendez-vous dans l'outil Apache de webmin et créez un virtualhost par site web externe. Vous devrez renseigner le chemin de vos index web `/var/www/woodytoys.com/index.html` et `/var/www/woodytoys.com/b2b/index.php`.
+
+
+5. Vous devez aussi créer les zone `woodytoys.domaineprojetadmin.ovh` et `woodytoys.internal ( pour le DNS interne )` dans l'outil bind9 présent sur webmin. Vous devrez renseigner les adresses IP et nameserveur pour ce SOA
+6. Rendez-vous dans l'outil Apache de webmin et créez un virtualhost par site web externe. Vous devrez renseigner le chemin de vos index web `/var/www/woodytoys.com/index.html` et `/var/www/woodytoys.com/b2b/index.php`. Le serveur Name ainsi que le serveur alias. 
 
 Lorsque vous pensez avoir fini votre configuration ou fini de la modifier , vous devez redémarrer bind9 afin de faire appliquer les nouveaux éléments de la configuration : `sudo service bind9 restart`
 
@@ -110,3 +112,4 @@ Pour éviter qu'un autre serveur puisse répondre à des requêtes venant de cet
 * https://kinsta.com/fr/blog/attaques-ddos/#:~:text=DDoS%20signifie%20d%C3%A9ni%20de%20service,et%20de%20le%20faire%20planter.
 * https://fr.wikipedia.org/wiki/Transfert_de_zone_DNS
 * https://developers.google.com/search/docs/advanced/security/https?hl=fr
+* https://www.ionos.fr/digitalguide/serveur/know-how/zone-dns/#:~:text=Le%20fichier%20de%20zone%20DNS,de%20fichiers%20d'un%20serveur.
