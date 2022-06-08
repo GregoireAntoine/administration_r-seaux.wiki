@@ -45,7 +45,11 @@ Dans la zone externe se trouve deux sites webs et une base de donnée. Pour conf
 Pour la zone interne je vais utiliser des contenairs docker afin de simuler les postes des employés ainsi que un serveur web, une base de donnée et un serveur DNS bind9. Tous les paramètres ip, networks,ports utilisés, les images utilisés tout cela est contenu dans le fichier docker-compose.yml. C'est d'ailleurs dans cette partie que je rencontre encore certains problèmes quant à la résolutions DNS interne.C'est donc cette partie que je présneterai Lundi 13/06/2022.
 
 # Documentation
-Commencer d'abord par installer webmin qui sera très pratique. `wget http://prdownloads.sourceforge.net/webadmin/webmin_1.994_all.deb`
+Commencer d'abord par installer webmin qui sera très pratique.  
+
+`wget http://prdownloads.sourceforge.net/webadmin/webmin_1.994_all.deb`
+
+ensuite `dpkg --install webmin_1.994_all.deb`
 
 Configurer le afin qu'il soit accessible sur le port 10000 de votre vps. 
 
@@ -53,8 +57,18 @@ Pour y accéder introduisez dans l'URL du navigateur votre adresse ip suivie du 
 ### DNS externe
 1. Installer Bind9 : `sudo apt-get install bind9`
 2. installer les outils de vérification pour dns : `sudo apt-get install dnsutils`
-3.
+3. Rendez vous sur webmin connectez vous et allé dans file manager à l'adresse `etc/bind/`
+4. Vous trouverez plusieurs dossier dont 2 qui vous intéresse. Le premier nommé named.local µ
+
+Lorsque vous pensez avoir fini votre configuration ou fini de la modifier , vous devez redémarrer bind9 afin de faire appliquer les nouveaux éléments de la configuration : `sudo service bind9 restart`
+
+Vous devez aussi créer la zone `woodytoys.domaineprojetadmin.ovh` dans l'outils bind9 présent sur webmin. Vous devrez renseigner les adresses et nameserveur
 
 ### DNS interne
+.1 mettre a jour votre vps : `sudo apt update`
+.2 installer paquets pré-requis pour docker : `sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common`
+.3 ajouter la clé gpg et le dépot docker : `url -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -` `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
+4. mettre a jour : `sudo apt update`
+
 # Sécurité
 - Mise en place du DNSSec
