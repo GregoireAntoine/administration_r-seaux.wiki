@@ -76,14 +76,38 @@ var/
 * Mettre en place communication entre base de donnée et les sites php.
 
 # Sécurité
-* Écoute des informations échangés entre le client et le serveur,
-* Injection de code SQL à l'aide de l'url ou de la modification des elements du site,
-* Accès au fichiers du site/base de données par des personnes non-autorisés,
-* Attaques DDoS.
+1. DDOS
+* Attaque TCP SYN flood
+* Attaque Smurf
+* Ping of death
+2. MITM
+3. Attaques phishing et spear phishing
+4. Attaque par injection SQL
 
 ## Solutions 
-### HTTPS
-Pour sécuriser la communication entre le serveur et le client, l'utilisation d'HTTPS est indispensable. Pour ça, il faut que le port écoute uniquement sur le port 443 et non plus sur le port 80. Ensuite, à l'aide de certbot et d'un certificat venant de "Let's Encypt" il faut générer et rennouveler régulièrement le certificat SSL. Malheureusement je n'ai pas réussi à recevoir à temps un certificat de ce genre.
+### Attaque ping of death
+Les attaques ping de la mort peuvent être bloquées à l’aide d’un pare-feu qui vérifie la taille maximale des paquets IP fragmentés.
+### Attaque Smurf
+désactivez les diffusions dirigées par IP vers les routeurs
+### Attaque TCP SYN flood 
+Placez les serveurs derrière un pare-feu configuré pour bloquer les paquets SYN entrants.
+
+Augmentez la taille de la file d’attente de connexion et diminuez le délai d’attente pour les connexions ouvertes.
+
+### MITM
+Il n’existe actuellement pas de technologie unique ni de configuration unique permettant de prévenir toutes les attaques de l’homme du milieu. En général, le chiffrement et les certificats numériques offrent une protection efficace contre les attaques de ce type
+
+### Attaques phishing et spear phishing
+Esprit critique 
+Analyse des en-têtes des e-mails
+
+### Attaque par injection SQL
+Valider les données saisies au niveau de l’application.
+Ecrire un code assez robuste dans la base de données afin d'éviter un maximum d'attaque basiques.
+
+
+
+En général la principale sécurité aux attaques les plus courantes sont le sens de l'esprit critique et d'analyse ainsi que d'avoir un mot de passe robuste et différent pour chaque interface.
 
 # Sources 
 https://blog.netwrix.fr/2018/07/04/les-10-types-de-cyberattaques-les-plus-courants/#Attaque%20de%20l'homme%20au%20milieu%20(MitM)
