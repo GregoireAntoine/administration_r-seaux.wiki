@@ -24,6 +24,7 @@ Nginx : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu
 |Authentification accès base| OUI | OUI |
 |SSL/TLS| OUI | OUI |
 
+
 ## Choix : Apache2
 * Le plus utilisé au monde.
 * Stable.
