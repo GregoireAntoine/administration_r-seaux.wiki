@@ -36,14 +36,20 @@ Nginx : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu
 2. installer apache2 avec la commande `sudo apt install apache2`
 3. se rendre dans la directory `/var/www/` y créer une directory woodytoys.com dans celle-ci créer une directory b2b et un autre b2b_internal comme suit 
 
-| _ var/
-	| _ www /
-                | _ woodytoys.com/
-                                 | _ b2b/
-                                        | _ index.php
-                                 | _ b2b_internal/
-                                        | _ index.php
-                                 | _ index.html
-          
+
+var/
+
+    | _ www/
+	    | _ woodytoys.com/
+                | _ b2b/
+                       | _ index.php
+                | _ b2b_internal/
+                       | _ index.php
+                | _ index.html
+                
+
+4. définir les Virtualhosts dans apache2 sur webmin avec pour le site vitrine et le site b2b externe aucunes restriction d'IP mais pour le site interne il faut restreindre les adresses IP qui ont accès au site web interne. 
+
 ## Documentation
+
 ## Sécurité
