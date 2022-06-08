@@ -34,7 +34,14 @@ Bind9
 
 
 # Configuration
+Pour ce qui est de la configuration je vais devoir mettre en place deux zones distinctes comme dit précédemment. 
+1. woodytoys.domaineprojetadmin.ovh : Pour les site vitrines et le site b2b accessible depuis l'extérieur.
+2. woodytoys.internal : Pour la zone interne.
 
-2 zones et les document + problème interne
+### Zone externe ( DMZ )
+
+Dans cette zone se trouve deux sites webs et une base de donnée. Pour configurer ce dns j'utilise bind9 installé sur mon vps.
+
+Pour la zone interne je vais utiliser des contenairs docker afin de simuler les postes des employés ainsi que un serveur web, une base de donnée et un serveur DNS bind9. Tous les paramètres ip, networks, tout cela est contenu dans le fichier docker-compose.yml. C'est d'ailleurs dans cette partie que je rencontre encore certains problèmes quant à la résolutions DNS interne. 
 # Documentation
 # Sécurité
