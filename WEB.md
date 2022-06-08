@@ -36,6 +36,7 @@ Nginx : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu
 La configuration d'apache2 est assez facile. 
 
 Pour les fichiers qui composeront les sites web, il faut les mettre dans les dossiers b2b,woodytoys.com et b2b_internal 
+
 var/
 
     | _ www/
@@ -68,7 +69,7 @@ var/
                 | _ index.html
                 
 
-5. Définir les Virtualhosts dans Apache2 sur webmin avec pour le site vitrine et le site b2b externe aucune restriction d'IP mais, pour le site interne, il faut restreindre les adresses IP qui ont accès au site web interne.
+5. Définir les Virtualhosts dans Apache2 sur webmin avec pour le site vitrine et le site b2b externe aucune restriction d'IP mais, pour le site interne, il faut restreindre les adresses IP qui ont accès au site web interne. Chacuns des virtualhost devra contenir le chemin où se trouve le fichier index qu'il doit utiliser.
 
 
 ### Etat d'avancement 
