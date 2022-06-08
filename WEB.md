@@ -31,5 +31,19 @@ Nginx : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu
 * Facilité de pousser son utilisation 
 
 ## Configuration
+### installation 
+1. mettre à jour son vps avec la sommande `sudo apt update`
+2. installer apache2 avec la commande `sudo apt install apache2`
+3. se rendre dans la directory `/var/www/` y créer une directory woodytoys.com dans celle-ci créer une directory b2b et un autre b2b_internal comme suit 
+
+| _ var/
+	| _ www /
+                | _ woodytoys.com/
+                                 | _ b2b/
+                                        | _ index.php
+                                 | _ b2b_internal/
+                                        | _ index.php
+                                 | _ index.html
+          
 ## Documentation
 ## Sécurité
