@@ -1,6 +1,6 @@
 # Analyse
 ## Besoins techniques
-Le client demande à ce que ses clients et ses partenaires puissent accéder aux différents sites web de la société. Le client demande aussi à ce que ses employés aient accès à leurs boites mails professionnelles de n'importe où et par le biais de n'importe quel client mail. Afin de satisfaire le client, il faut mettre en place un serveur NS qui fera office de serveur ayant autorité sur la zone woodytoys.domaineprojetadmin.ovh. Ce serveur devra être accessible depuis internet.
+Le client demande à ce que ses clients et ses partenaires puissent accéder aux différents sites web de la société. Afin de satisfaire le client, il faut mettre en place un serveur NS qui fera office de serveur ayant autorité sur la zone woodytoys.domaineprojetadmin.ovh. Ce serveur devra être accessible depuis internet.
 
 Dans le sous-domaine woodytoys.domaineprojet.ovh, je dois mettre en place un DNS permettant plusieurs choses: 
 1. Permettre aux utilisateurs externes d'avoir accès au site vitrine avec l'adresse "www.woodytoys.domaineprojetadmin.ovh".
