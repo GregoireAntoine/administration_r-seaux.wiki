@@ -30,6 +30,7 @@ Nginx : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu
 * Stable.
 * Gratuit et facile à installer
 * Facilité de pousser son utilisation 
+## BDD : Mysql
 
 ## Configuration
 La configuration d'apache2 est assez facile. 
@@ -48,7 +49,7 @@ var/
 
 
 
-# Documentation
+# Documentation web
 ## installation 
 1. mettre à jour son vps avec la sommande `sudo apt update`
 2. installer apache2 avec la commande `sudo apt install apache2`
@@ -69,12 +70,34 @@ var/
 
 4. définir les Virtualhosts dans apache2 sur webmin avec pour le site vitrine et le site b2b externe aucunes restriction d'IP mais pour le site interne il faut restreindre les adresses IP qui ont accès au site web interne.
 
+
 ### Etat d'avancement 
 * Création de la page php (b2b interne et externe)
 * Création de la page html (www)
-* Configuration base de données
 * configuration des serveurs web
 * Mettre en place communication entre base de donnée et les sites php.
+
+## Documentation BDD
+* Mettre à jour son vps : `sudo apt update`
+* Installer Mysql : `sudo apt install mysql-server`
+* Initialiser me script de sécurité : `sudo mysql_secure_installation`
+* Réglage de l’authentification et des privilèges de l’utilisateur : `sudo mysql` ensuite `mysql> SELECT user,authentication_string,plugin,host FROM mysql.user;`
+* Ajout user : `mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';`
+* recharger les tables d’attributions et d’appliquer les nouvelles modifications : `FLUSH PRIVILEGE;`
+*créer DATABASE : `CREATE DATABASE db_name;`
+* créer table dans la base de données : `CREATE TABLE nom_de_la_table
+(
+    colonne1 type_donnees,
+    colonne2 type_donnees,
+    colonne3 type_donnees,
+    colonne4 type_donnees
+)`
+* Ajouter élément dans la table : `INSERT INTO table (nom_colonne_1, nom_colonne_2, ...
+ VALUES ('valeur 1', 'valeur 2', ...)`
+
+### Etat d'avancement 
+* Mise en place de la base de données
+* Communication entre base de données et page php 
 
 # Sécurité
 1. DDOS
@@ -110,5 +133,11 @@ Ecrire un code assez robuste dans la base de données afin d'éviter un maximum 
 
 En général la principale sécurité aux attaques les plus courantes sont le sens de l'esprit critique et d'analyse ainsi que d'avoir un mot de passe robuste et différent pour chaque interface.
 
+## Erreurs fréquentes
 # Sources 
+
+https://sql.sh/cours/create-table
+
+https://www.digitalocean.com/community/tutorials/comment-installer-mysql-sur-ubuntu-18-04-fr
+
 https://blog.netwrix.fr/2018/07/04/les-10-types-de-cyberattaques-les-plus-courants/#Attaque%20de%20l'homme%20au%20milieu%20(MitM)
